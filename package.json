@@ -92,5 +92,12 @@
 	},
 	"patchedDependencies": {
 		"@base-ui/react@1.4.1": "patches/@base-ui%2Freact@1.4.1.patch"
+	},
+	"overrides": {
+		"color-convert": "npm:@unabandoned/color-convert@^3.3.0",
+		"escodegen": "npm:@unabandoned/escodegen@^2.2.1",
+		"path-browserify": "npm:@unabandoned/path-browserify@^1.0.5",
+		"send": "npm:@unabandoned/send@^2.1.0",
+		"serve-static": "npm:@unabandoned/serve-static@^4.0.0"
 	}
 }
