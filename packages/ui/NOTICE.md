@@ -5,10 +5,10 @@ its own license.
 
 ## Copied or adapted into this package
 
-| Material                                                                       | Where                        | License                                                                                                                                |
-| ------------------------------------------------------------------------------ | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| [shadcn/ui](https://github.com/shadcn-ui/ui) components                        | `src/ui/*`, `src/shadcn.css` | [MIT](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md), © 2023 shadcn                                                             |
-| [Lucide](https://lucide.dev) icons, through `lucide-react` and `lucide-static` | `src/icons.tsx`              | [ISC](https://github.com/lucide-icons/lucide/blob/main/LICENSE), © Lucide Icons and Contributors; portions © Cole Bemis (Feather, MIT) |
+| Material                                                                       | Where                                                          | License                                                                                                                                |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| [shadcn/ui](https://github.com/shadcn-ui/ui) components                        | `src/ui/*`, `src/shadcn.css`, `src/styles/shadcn-tailwind.css` | [MIT](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md), © 2023 shadcn                                                             |
+| [Lucide](https://lucide.dev) icons, through `lucide-react` and `lucide-static` | `src/icons.tsx`                                                | [ISC](https://github.com/lucide-icons/lucide/blob/main/LICENSE), © Lucide Icons and Contributors; portions © Cole Bemis (Feather, MIT) |
 
 Lucide is the only icon set included. The Ace logo, avatar, and emoji glyph
 (`src/assets/ace-*`, `src/components/logo`, `src/ui/emoji-picker.tsx`) are Ace's own; the MIT license

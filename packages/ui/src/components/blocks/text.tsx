@@ -181,7 +181,7 @@ function fresh(track: Track, text: string): boolean {
 type Wraps = { breaks: Map<number, number[]>; wide: Set<number> };
 
 /** An item's Pretext segments, where each starts, and the source offset of each laid-out char. */
-type Source = { segments: string[]; starts: number[]; offsets: number[] };
+type Source = { segments: readonly string[]; starts: number[]; offsets: number[] };
 
 const NO_WRAPS: Wraps = { breaks: new Map(), wide: new Set() };
 const COLLAPSIBLE = /[ \t\n\f\r]/;

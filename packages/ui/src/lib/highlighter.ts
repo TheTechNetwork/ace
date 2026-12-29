@@ -1,22 +1,24 @@
 import {
-	codeToHtml,
-	createCSSVariablesTheme,
 	type FileContents,
 	type FileDiffMetadata,
 	type FileDiffOptions,
 	type FileOptions,
-	getSharedHighlighter,
 	getSingularPatch,
 	parseDiffFromFile,
 	parsePatchFiles,
 	registerCustomTheme,
 } from "@pierre/diffs";
 import { preloadDiffHTML, preloadFile } from "@pierre/diffs/ssr";
-import { bundledLanguagesInfo } from "shiki";
+import {
+	bundledLanguagesInfo,
+	codeToHtml,
+	createCssVariablesTheme,
+	getSingletonHighlighter,
+} from "shiki";
 
 /** Shared Shiki theme. Token colors resolve to `--syntax-*` CSS variables
  *  declared in `src/styles/syntax.css`, so light/dark switch with `.dark`. */
-const theme = createCSSVariablesTheme({
+const theme = createCssVariablesTheme({
 	name: "ace",
 	variablePrefix: "--syntax-",
 	variableDefaults: {},
@@ -25,7 +27,7 @@ const theme = createCSSVariablesTheme({
 
 registerCustomTheme("ace", () => Promise.resolve(theme));
 
-/** Languages preloaded into the shared diffs highlighter. Consumers that route
+/** Languages preloaded into the shared Shiki highlighter. Consumers that route
  *  through `codeToHtml` (Code, CodeView, ToolResult) lazy-load any bundled
  *  language on demand via Shiki's own singleton, so this list only needs to
  *  cover the rich-text editor preload path. */
@@ -203,7 +205,7 @@ const options = {
 		}
 
 	`,
-} satisfies FileDiffOptions<undefined>;
+} satisfies FileDiffOptions<undefined, undefined>;
 
 const source = {
 	disableFileHeader: true,
@@ -225,15 +227,15 @@ const source = {
 			user-select: text;
 		}
 	`,
-} satisfies FileOptions<undefined>;
+} satisfies FileOptions<undefined, undefined>;
 
-type DiffStyle = NonNullable<FileDiffOptions<undefined>["diffStyle"]>;
-type DiffOptionsOverride = Partial<Pick<FileDiffOptions<undefined>, "hunkSeparators">>;
+type DiffStyle = NonNullable<FileDiffOptions<undefined, undefined>["diffStyle"]>;
+type DiffOptionsOverride = Partial<Pick<FileDiffOptions<undefined, undefined>, "hunkSeparators">>;
 
 function diffOptions(
 	style: DiffStyle = "unified",
 	overrides?: DiffOptionsOverride,
-): FileDiffOptions<undefined> {
+): FileDiffOptions<undefined, undefined> {
 	return { ...options, ...overrides, diffStyle: style };
 }
 
@@ -328,7 +330,7 @@ function render(key: string, fn: () => string | Promise<string>) {
 
 /** Lazily returns a shared Shiki highlighter loaded with the "ace" theme and common languages. */
 function getHighlighter() {
-	return getSharedHighlighter({ themes: ["ace"], langs });
+	return getSingletonHighlighter({ themes: [theme], langs });
 }
 
 function cached(source: string, language?: string) {
@@ -439,7 +441,7 @@ function highlightDiff(
 	).promise;
 }
 
-function fileOptions(): FileOptions<undefined> {
+function fileOptions(): FileOptions<undefined, undefined> {
 	return source;
 }
 

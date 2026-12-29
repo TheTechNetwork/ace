@@ -12,6 +12,7 @@
 		"no-await-in-loop": "off",
 		"no-cond-assign": "off",
 		"no-shadow": "off",
+		"no-underscore-dangle": "off",
 		"no-unused-expressions": ["error", {
 			"allowShortCircuit": true
 		}],
@@ -23,6 +24,7 @@
 		}],
 		"triple-slash-reference": "off",
 		"typescript/no-import-type-side-effects": "error",
+		"unicorn/consistent-function-scoping": "off",
 		"unicorn/no-array-sort": "off"
 	}
 }
