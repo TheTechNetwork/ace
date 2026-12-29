@@ -9,7 +9,7 @@
 		"./icons": "./src/icons.tsx"
 	},
 	"scripts": {
-		"types": "tsgo --noEmit --skipLibCheck"
+		"types": "tsc --noEmit --skipLibCheck"
 	},
 	"dependencies": {
 		"@base-ui/react": "catalog:ui",
@@ -37,8 +37,8 @@
 		"prosemirror-model": "catalog:ui",
 		"prosemirror-schema-list": "catalog:ui",
 		"prosemirror-state": "catalog:ui",
+		"prosemirror-transform": "catalog:ui",
 		"prosemirror-view": "catalog:ui",
-		"shadcn": "catalog:ui",
 		"shiki": "catalog:ui",
 		"sonner": "catalog:ui",
 		"tailwind-merge": "catalog:ui",
@@ -50,7 +50,6 @@
 		"react-dom": "catalog:ui"
 	},
 	"devDependencies": {
-		"@types/markdown-it": "catalog:ui",
 		"@types/react": "catalog:ui",
 		"@types/react-dom": "catalog:ui",
 		"@webgpu/types": "catalog:ui",

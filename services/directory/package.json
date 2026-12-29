@@ -11,7 +11,7 @@
 	"scripts": {
 		"dev": "wrangler dev",
 		"deploy": "wrangler deploy",
-		"types": "tsgo --noEmit"
+		"types": "tsc --noEmit"
 	},
 	"devDependencies": {
 		"@cloudflare/workers-types": "catalog:cloudflare",

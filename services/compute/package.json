@@ -6,7 +6,7 @@
 	"scripts": {
 		"build": "bun build runner.ts --target bun --outdir dist",
 		"deploy": "bun run build && wrangler deploy",
-		"types": "tsgo --noEmit && tsgo --noEmit -p tsconfig.runner.json"
+		"types": "tsc --noEmit && tsc --noEmit -p tsconfig.runner.json"
 	},
 	"dependencies": {
 		"@ace/channel": "workspace:*",

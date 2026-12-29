@@ -1,4 +1,4 @@
-import MarkdownIt from "markdown-it";
+import MarkdownIt, { type Token } from "markdown-it";
 import {
 	defaultMarkdownParser,
 	defaultMarkdownSerializer,
@@ -6,7 +6,6 @@ import {
 	MarkdownSerializer,
 } from "prosemirror-markdown";
 import type { Node as PMNode } from "prosemirror-model";
-import type Token from "markdown-it/lib/token.mjs";
 
 import { customEmojiSrc } from "./emoji";
 
@@ -85,14 +84,13 @@ const serializer = new MarkdownSerializer(
 );
 
 let tokenizer = new MarkdownIt({ html: true, linkify: true, breaks: true });
-let parser = new MarkdownParser(schema, {
-	...tokenizer,
-	parse(text, env) {
-		let tokens = tokenizer.parse(text, env);
-		normalize(tokens);
-		return tokens;
-	},
-} as MarkdownIt, {
+let tokenize = tokenizer.parse.bind(tokenizer);
+tokenizer.parse = (text, env) => {
+	let tokens = tokenize(text, env);
+	normalize(tokens);
+	return tokens;
+};
+let parser = new MarkdownParser(schema, tokenizer, {
 	...defaultMarkdownParser.tokens,
 	html_block: { block: "paragraph", noCloseToken: true },
 	softbreak: { node: "hard_break" },

@@ -6,7 +6,7 @@
 	"scripts": {
 		"dev": "wrangler dev",
 		"deploy": "wrangler deploy",
-		"types": "tsgo --noEmit"
+		"types": "tsc --noEmit"
 	},
 	"dependencies": {
 		"@ace/channel": "workspace:*",

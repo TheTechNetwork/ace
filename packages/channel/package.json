@@ -15,7 +15,7 @@
 		"./workspace": "./src/workspace.ts"
 	},
 	"scripts": {
-		"types": "tsgo --noEmit"
+		"types": "tsc --noEmit"
 	},
 	"dependencies": {
 		"@githubnext/desktop-tools": "catalog:desktop",

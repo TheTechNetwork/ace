@@ -64,7 +64,7 @@ jobs:
           ref: ${{ env.ACE_RELEASE_REVISION }}
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
-          bun-version: 1.4.0
+          bun-version: 1.4.5
       - run: bun install --frozen-lockfile
       - run: bun types && bun run ci
       - name: Import release credentials
@@ -77,7 +77,7 @@ jobs:
         run: bun desktop release "$ACE_RELEASE_CHANNEL"
         env:
           ACE_SPARKLE_PRIVATE_KEY: ${{ secrets.ACE_SPARKLE_PRIVATE_KEY }}
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ace-${{ inputs.channel }}-macos-arm64
           path: apps/desktop/artifacts/sparkle/

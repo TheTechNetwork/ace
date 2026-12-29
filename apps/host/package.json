@@ -4,7 +4,7 @@
 	"type": "module",
 	"license": "MIT",
 	"scripts": {
-		"types": "tsgo --noEmit"
+		"types": "tsc --noEmit"
 	},
 	"dependencies": {
 		"@ace/channel": "workspace:*",

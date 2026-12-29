@@ -11,7 +11,7 @@ const repo = fileURLToPath(new URL("../../..", import.meta.url));
 const vendored = fileURLToPath(new URL("../licenses", import.meta.url));
 const notice = /^(licen[cs]e|copying|notice)([.-]|$)/i;
 // Tailwind inlines these through CSS @import, so they never appear in Rollup's module graph.
-const css = ["tailwindcss", "tw-animate-css", "shadcn"];
+const css = ["tailwindcss", "tw-animate-css"];
 
 function root(path: string): string | undefined {
 	const at = path.lastIndexOf("node_modules/");
@@ -145,6 +145,7 @@ export async function notices(
 		},
 		{ name: "zig-asar (Electrobun libasar)", license: "MIT", texts: [] },
 		{ name: "lane", version: laneVersion, license: "MIT", texts: vendor("lane.txt") },
+		{ name: "shadcn/ui", license: "MIT", texts: vendor("shadcn.txt") },
 		// desktop-tools stages one directory of notices per native component it links.
 		...readdirSync(licenses).sort().map((name) => ({ name, texts: texts(join(licenses, name)) })),
 	];

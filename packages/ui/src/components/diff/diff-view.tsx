@@ -44,7 +44,7 @@ type Totals = {
 };
 
 type Cache = {
-	item: CodeViewItem;
+	item: CodeViewItem<undefined>;
 	key: string;
 };
 
@@ -156,7 +156,7 @@ function text(file: DiffViewFile) {
 	return "Invalid or empty patch.";
 }
 
-function option(view: DiffViewMode): CodeViewOptions<undefined> {
+function option(view: DiffViewMode): CodeViewOptions<undefined, undefined> {
 	let base = diffOptions(view);
 	return {
 		diffIndicators: base.diffIndicators,
@@ -228,7 +228,11 @@ function option(view: DiffViewMode): CodeViewOptions<undefined> {
 	};
 }
 
-function item(file: DiffViewFile, open: boolean, cache: Map<string, Cache>): CodeViewItem {
+function item(
+	file: DiffViewFile,
+	open: boolean,
+	cache: Map<string, Cache>,
+): CodeViewItem<undefined> {
 	let state = `${stamp(file)}\0${open ? "open" : "closed"}`;
 	let version = hash(state);
 	let key = `${id(file)}\0${version}`;
@@ -245,7 +249,7 @@ function item(file: DiffViewFile, open: boolean, cache: Map<string, Cache>): Cod
 	if (parsed && !parsed.cacheKey) {
 		parsed.cacheKey = file.signature || `${id(file)}\0${patch?.length}`;
 	}
-	let next: CodeViewItem = parsed
+	let next: CodeViewItem<undefined> = parsed
 		? {
 			id: id(file),
 			type: "diff",
@@ -399,7 +403,7 @@ function useDiffView({
 	let [internalMode, setInternalMode] = kept.mode;
 	let [treeOpen, setTreeOpen] = kept.tree;
 	let [collapsed, setCollapsed] = useState<Set<string>>(() => new Set());
-	let code = useRef<CodeViewHandle<undefined>>(null);
+	let code = useRef<CodeViewHandle<undefined, undefined>>(null);
 	let cache = useRef(new Map<string, Cache>());
 
 	let names = useMemo(() => new Set(files.map(file => id(file))), [files]);
@@ -455,7 +459,7 @@ function useDiffView({
 	let snapshot = useMemo(() => {
 		let previous = new Map(cache.current);
 		let next = new Map<string, Cache>();
-		let items: CodeViewItem[] = [];
+		let items: CodeViewItem<undefined>[] = [];
 		for (let file of files) {
 			let open = !fixed(file) && !collapsed.has(id(file));
 			let value = item(file, open, previous);
@@ -527,7 +531,7 @@ function useDiffView({
 		setCollapsed(allExpanded ? new Set(expandable.map(id)) : new Set());
 	}
 
-	let header = (item: CodeViewItem) => {
+	let header = (item: CodeViewItem<undefined>) => {
 		let file = index.get(item.id);
 		if (!file) return null;
 		let open = fileOpen(file);

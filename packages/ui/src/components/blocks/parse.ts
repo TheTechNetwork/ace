@@ -111,8 +111,8 @@ const chat = defineComarkPlugin(() => ({
 		let { linkify } = md;
 		let match = linkify.match.bind(linkify);
 		let matchAtStart = linkify.matchAtStart.bind(linkify);
-		linkify.match = text => match(text)?.map(trim) || null;
-		linkify.matchAtStart = text => {
+		linkify.match = (text: string) => match(text)?.map(trim) || null;
+		linkify.matchAtStart = (text: string) => {
 			let link = matchAtStart(text);
 			return link && trim(link);
 		};
